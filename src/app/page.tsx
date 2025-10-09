@@ -1,11 +1,6 @@
 import Link from "next/link";
 import { BriefsExplorer } from "@/features/briefs/components/BriefsExplorer";
-
-const navLinks = [
-  { href: "/(creator)/briefs", label: "Browse Briefs" },
-  { href: "#features", label: "Why SparkBrief" },
-  { href: "#discover", label: "Discover" },
-];
+import { SiteHeader } from "@/components/SiteHeader";
 
 const featureHighlights = [
   {
@@ -43,33 +38,7 @@ const HomePage = () => {
         </div>
 
         <div className="relative mx-auto flex min-h-[640px] max-w-6xl flex-col gap-16 px-6 pb-24 pt-10 md:px-10 lg:px-16">
-          <header className="flex items-center justify-between gap-6">
-            <Link href="/" className="group inline-flex items-center gap-2">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-lg font-bold text-slate-100 shadow-lg ring-1 ring-white/20 transition group-hover:scale-105">
-                SB
-              </span>
-              <span className="text-lg font-semibold tracking-wide text-white">
-                SparkBrief
-              </span>
-            </Link>
-            <nav className="hidden items-center gap-6 text-sm font-medium text-slate-200 md:flex">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="transition hover:text-white"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                href="/(creator)/briefs"
-                className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-lg shadow-sky-500/35 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-sky-500/45"
-              >
-                Start exploring
-              </Link>
-            </nav>
-          </header>
+          <SiteHeader />
 
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div className="space-y-6">

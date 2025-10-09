@@ -39,7 +39,7 @@ if (!supabaseUrl || !supabaseKey) {
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-const TABLES_TO_CHECK = ["profiles", "briefs", "brief_claims", "submissions"];
+const TABLES_TO_CHECK = ["profiles", "briefs", "brief_claims", "submissions", "trend_insights"];
 
 let hasMissing = false;
 let hasErrors = false;
@@ -82,3 +82,4 @@ if (hasErrors) {
 
 console.log("All configured tables responded successfully.");
 process.exit(0);
+
