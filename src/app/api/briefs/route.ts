@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { fetchBriefs } from "@/features/briefs/lib/fetchBriefs";
 import { parseBriefFilters } from "@/features/briefs/lib/parseBriefFilters";
 import { DEFAULT_BRIEF_FILTERS } from "@/features/briefs/lib/defaultBriefFilters";
@@ -52,7 +52,7 @@ export const GET = async (request: NextRequest) => {
       return NextResponse.json(getFallback());
     }
 
-    const supabase = getSupabaseServerClient();
+    const supabase = getSupabaseAdminClient();
     const result = await fetchBriefs(supabase, {
       ...filters,
       page,
