@@ -52,7 +52,7 @@ const MatchesPage = async ({ searchParams }: PageProps) => {
           <div className="absolute left-1/4 top-1/3 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-[1200px] flex-col gap-16 px-6 md:px-10 lg:px-16">
+        <div className="relative mx-auto flex w-full max-w-[1400px] flex-col gap-16 px-6 md:px-10 lg:px-16">
           <SiteHeader />
           <div className="space-y-4 text-white md:max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1 text-xs font-semibold uppercase tracking-[0.35em] text-slate-900/80 shadow shadow-cyan-500/30 ring-1 ring-white/40 backdrop-blur">
@@ -65,7 +65,7 @@ const MatchesPage = async ({ searchParams }: PageProps) => {
           </div>
         </div>
 
-        <div className="relative mx-auto mt-10 w-full max-w-[1200px] px-6 md:px-10 lg:px-16">
+        <div className="relative mx-auto mt-10 w-full max-w-[1400px] px-6 md:px-10 lg:px-16">
           <Suspense
             fallback={
               <div className="rounded-3xl border border-white/10 bg-slate-900/70 px-6 py-10 text-center text-sm text-slate-200 shadow-lg shadow-slate-950/40 backdrop-blur">
