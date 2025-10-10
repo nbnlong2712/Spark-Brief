@@ -331,6 +331,18 @@ body {
   box-shadow: 0 28px 80px -40px rgba(8, 15, 35, 0.85);
 }
 
+.override-wide {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+
+.trend-shell-content {
+  /* Responsive horizontal breathing room for inner layout */
+  --trend-shell-pad: clamp(24px, 6vw, 84px);
+  padding-inline: var(--trend-shell-pad);
+}
+
 .trend-aurora {
   position: absolute;
   inset: -18% -12% -24% -14%;
@@ -383,6 +395,8 @@ body {
   background: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(18px);
   box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.15), 0 30px 80px -40px rgba(59, 130, 246, 0.55);
+  margin-inline: clamp(-28px, -6vw, -88px);
+  max-width: none;
 }
 
 .trend-hero-panel::after {
@@ -589,14 +603,17 @@ body {
 }
 
 .trend-card {
+  /* Glass panel baseline */
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   border-radius: 16px;
   border: 1px solid rgba(148, 163, 184, 0.16);
   background: rgba(13, 20, 34, 0.92);
   padding: 1.5rem;
   min-height: 260px;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 20px 45px -32px rgba(15, 23, 42, 0.9);
 }
 
@@ -606,25 +623,53 @@ body {
 }
 
 .trend-card::before {
+  /* Chromatic perimeter glow */
   content: "";
   position: absolute;
   inset: -2px;
   border-radius: inherit;
   padding: 2px;
-  background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.9), rgba(236, 72, 153, 0.9), rgba(45, 212, 191, 0.9), rgba(56, 189, 248, 0.9));
+  background: conic-gradient(from 0deg,
+      rgba(56, 189, 248, 0.85),
+      rgba(236, 72, 153, 0.85),
+      rgba(45, 212, 191, 0.85),
+      rgba(56, 189, 248, 0.85));
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
-  filter: blur(2px);
+  filter: blur(3px);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.trend-card::after {
+  /* Mirror ripple highlight */
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: inherit;
+  background: linear-gradient(120deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.18) 45%,
+      rgba(255, 255, 255, 0) 80%);
+  opacity: 0;
+  transform: translateX(-120%) skewX(-14deg);
+  filter: blur(16px);
+  mix-blend-mode: screen;
+  transition: opacity 0.6s ease;
   pointer-events: none;
 }
 
 .trend-card:hover::before {
-  opacity: 1;
-  animation: trend-border-run 5s linear infinite;
+  opacity: 0.9;
+  animation: trend-border-run 3.2s linear infinite;
+}
+
+.trend-card:hover::after {
+  opacity: 0.55;
+  animation: trend-mirror-ripple 2.15s ease-in-out infinite;
 }
 
 .trend-card-noise {
@@ -949,6 +994,23 @@ body {
   }
 }
 
+@keyframes trend-mirror-ripple {
+  0% {
+    transform: translateX(-120%) skewX(-14deg);
+    opacity: 0.18;
+  }
+
+  45% {
+    transform: translateX(0%) skewX(-10deg);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translateX(120%) skewX(-14deg);
+    opacity: 0.18;
+  }
+}
+
 @keyframes trend-parallax {
   0% {
     transform: translate3d(-4%, 2%, 0) scale(0.9);
@@ -970,5 +1032,11 @@ body {
 
   .trend-card::before {
     animation: none !important;
+  }
+
+  .trend-card::after {
+    animation: none !important;
+    opacity: 0.24 !important;
+    transform: translateX(0) skewX(-8deg) !important;
   }
 }

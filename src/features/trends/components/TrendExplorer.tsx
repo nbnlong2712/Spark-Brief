@@ -34,27 +34,28 @@ export const TrendExplorer = ({ trends, availableDates, currentDate, fallbackUse
 
   const notice = error
     ? {
-        className: "trend-alert trend-alert-error",
-        text: error,
-      }
+      className: "trend-alert trend-alert-error",
+      text: error,
+    }
     : fallbackUsed
       ? {
-          className: "trend-alert trend-alert-info",
-          text: "Live data is taking a short break. Showing curated insights until the stream resumes automatically.",
-        }
+        className: "trend-alert trend-alert-info",
+        text: "Live data is taking a short break. Showing curated insights until the stream resumes automatically.",
+      }
       : {
-          className: "trend-alert trend-alert-success",
-          text: "Streaming live. We blend realtime signals with curated highlights each morning at 07:00 ICT.",
-        };
+        className: "trend-alert trend-alert-success",
+        text: "Streaming live. We blend realtime signals with curated highlights each morning at 07:00 ICT.",
+      };
 
   return (
-    <div className="trend-explorer-shell">
+    <div className="trend-explorer-shell w-full">
       <div className="trend-aurora" aria-hidden />
       <div className="trend-constellation" aria-hidden />
       <div className="trend-liquid-light" aria-hidden />
       <div className="trend-parallax-glow" aria-hidden />
 
-      <div className="relative z-10 flex flex-col gap-14 px-6 pb-16 pt-14 md:px-12 xl:px-[68px]">
+      <div className="trend-shell-content relative z-10 flex flex-col gap-14 pb-16 pt-14 
+      w-full max-w-none px-4 sm:px-6 md:px-8 mx-auto override-wide">
         <header className="trend-hero-panel">
           <div className="trend-hero-ornament" aria-hidden />
           <div className="flex flex-wrap items-start justify-between gap-10">
@@ -104,7 +105,7 @@ export const TrendExplorer = ({ trends, availableDates, currentDate, fallbackUse
           </div>
         </header>
 
-        <div className="trend-main-grid">
+        <div className="trend-main-grid w-full max-w-none">
           <section className="trend-grid-panel">
             <div className="trend-grid-overlay" aria-hidden />
             <TrendGrid trends={filteredTrends} />

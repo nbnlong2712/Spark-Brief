@@ -28,7 +28,7 @@ interface SiteHeaderProps {
   navGapClassName?: string;
 }
 
-export const SiteHeader = ({ navGapClassName = "gap-10" }: SiteHeaderProps) => {
+export const SiteHeader = ({ navGapClassName = "gap-12" }: SiteHeaderProps) => {
   const pathname = usePathname();
 
   return (
@@ -41,7 +41,7 @@ export const SiteHeader = ({ navGapClassName = "gap-10" }: SiteHeaderProps) => {
       </Link>
 
       <nav
-        className={`hidden items-center ml-auto pl-8 md:pl-12 lg:pl-16 xl:pl-20 ${navGapClassName} text-sm font-medium text-slate-200 md:flex`}
+        className={`hidden items-center ml-auto pl-16 md:pl-20 lg:pl-24 xl:pl-28 ${navGapClassName} text-sm font-medium text-slate-200 md:flex`}
       >
         {siteNavLinks.map((link) => {
           const active = isActiveLink(pathname ?? "", link.href);

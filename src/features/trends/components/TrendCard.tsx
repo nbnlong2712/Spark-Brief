@@ -285,7 +285,7 @@ const TrendCardBase = ({
       <dl className="grid grid-cols-2 gap-3 text-[0.7rem] uppercase tracking-[0.28em] text-slate-300/75">
         <div className="flex flex-col gap-1">
           <dt className="text-slate-400/70">Content</dt>
-          <dd className="text-[0.75rem] text-slate-100/90">{contentType ?? "—"}</dd>
+          <dd className="text-[0.75rem] text-slate-100/90">{contentType ?? "\u2014"}</dd>
         </div>
         <div className="flex flex-col gap-1">
           <dt className="text-slate-400/70">Published</dt>
@@ -304,7 +304,7 @@ const TrendCardBase = ({
           >
             View source
             <span aria-hidden className="inline-flex h-4 w-4 items-center justify-center text-[0.6rem]">
-              ↗
+              {"\u2197"}
             </span>
           </Link>
         ) : null}

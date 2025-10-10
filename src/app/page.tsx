@@ -37,7 +37,7 @@ const HomePage = () => {
           <div className="absolute -right-24 bottom-24 h-72 w-72 animate-pulse-glow rounded-full bg-purple-500/40 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto flex min-h-[640px] max-w-6xl flex-col gap-16 px-6 pb-24 pt-10 md:px-10 lg:px-16">
+        <div className="relative mx-auto flex w-full max-w-[90vw] xl:max-w-[1400px] flex-col gap-16 px-6 pb-24 pt-10 md:px-10 lg:px-16">
           <SiteHeader />
 
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
@@ -98,10 +98,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      <section
-        id="features"
-        className="relative z-10 mx-auto -mt-16 max-w-6xl rounded-3xl border border-slate-200/10 bg-slate-900/70 px-6 py-16 shadow-2xl shadow-sky-500/10 ring-1 ring-white/10 backdrop-blur md:px-10 lg:px-16"
-      >
+      <section id="features" className="relative z-10 mx-auto -mt-16 w-full max-w-[90vw] xl:max-w-[1400px] rounded-3xl border border-slate-200/10 bg-slate-900/70 px-6 py-16 shadow-2xl shadow-sky-500/10 ring-1 ring-white/10 backdrop-blur md:px-10 lg:px-16">
         <h2 className="text-center text-3xl font-bold text-white md:text-4xl">
           Built for creators who refuse to guess
         </h2>
