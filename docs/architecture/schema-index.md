@@ -17,6 +17,12 @@
   - trust_score (numeric, default 0)
   - kyc_level (int, default 0)
   - created_at (timestamptz, default now())
+  - skill_tags (text[], default `{}`) — ordered skills or capabilities supplied by the creator
+  - preferred_platforms (text[], default `{}`) — channels the creator prefers to work on
+  - niche_tags (text[], default `{}`) — audience or industry focus tags
+  - preferred_min_payout (int) — lower bound of payouts the creator prefers
+  - preferred_max_payout (int) — upper bound of payouts the creator prefers
+  - match_config (jsonb) — optional override of matchmaking weights for this creator
 - **Indexes:** 
 - **Owner:** Core Platform
 
@@ -92,6 +98,34 @@
   - creator_id  references `profiles.id` (on delete cascade)
   - score (numeric)
   - generated_at (timestamptz, default now())
+  - explanation (jsonb) — summary plus per-factor reasoning for the match
+  - parameters (jsonb) — configuration weights applied when generating the match
+  - factor_scores (jsonb) — normalized per-factor scores (skills, platform, payout, etc.)
+  - viewed_at (timestamptz) — first time the creator opened the match list
+  - applied (boolean, default false) — set when the creator applies via match flow
+  - dismissed (boolean, default false) — set when the creator marks “not interested”
+  - feedback_positive_count (int, default 0)
+  - feedback_negative_count (int, default 0)
+  - last_feedback_at (timestamptz)
+- **Indexes:**
+  - idx_brief_matches_creator_score (creator_id, score desc)
+- **Owner:** Squad Discovery
+
+---
+
+## Table: match_feedback
+- **Description:** Creator feedback for recommended briefs to improve matchmaking
+- **Primary Key:** id (uuid)
+- **Columns:**
+  - id (uuid, default gen_random_uuid())
+  - brief_id  references `briefs.id` (on delete cascade)
+  - creator_id  references `profiles.id` (on delete cascade)
+  - feedback (text, check: 'positive' | 'negative' | 'not_interested' | 'saved')
+  - reason (text)
+  - created_at (timestamptz, default now())
+- **Indexes:**
+  - idx_match_feedback_creator (creator_id, created_at desc)
+- **Owner:** Squad Discovery
 
 ---
 

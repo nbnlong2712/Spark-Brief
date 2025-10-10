@@ -1025,6 +1025,59 @@ body {
   }
 }
 
+.creator-veil {
+  position: absolute;
+  inset: -40% -15% -30% -15%;
+  background: radial-gradient(130% 120% at 20% 40%, rgba(59, 130, 246, 0.45), transparent 70%),
+    radial-gradient(140% 150% at 75% 35%, rgba(244, 114, 182, 0.35), transparent 72%),
+    radial-gradient(120% 140% at 50% 75%, rgba(16, 185, 129, 0.3), transparent 78%),
+    linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+  filter: blur(120px);
+  opacity: 0.85;
+  animation: creator-veil-drift 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.match-veil {
+  position: absolute;
+  inset: -50% -25% -35% -25%;
+  background: radial-gradient(120% 140% at 18% 48%, rgba(125, 211, 252, 0.4), transparent 70%),
+    radial-gradient(140% 160% at 78% 32%, rgba(244, 114, 182, 0.3), transparent 74%),
+    radial-gradient(120% 160% at 52% 80%, rgba(45, 212, 191, 0.35), transparent 76%);
+  filter: blur(140px);
+  opacity: 0.8;
+  animation: match-veil-drift 32s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes creator-veil-drift {
+  0% {
+    transform: translate3d(-6%, 4%, 0) scale(1.05);
+  }
+
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.12);
+  }
+
+  100% {
+    transform: translate3d(-3%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes match-veil-drift {
+  0% {
+    transform: translate3d(-8%, 6%, 0) scale(1.08);
+  }
+
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.16);
+  }
+
+  100% {
+    transform: translate3d(-4%, 3%, 0) scale(1.1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .trend-card:hover::before {
     animation: none;

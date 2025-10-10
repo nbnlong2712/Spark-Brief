@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 export const siteNavLinks = [
   { href: "/(creator)/briefs", label: "Browse Briefs" },
+  { href: "/matches", label: "Matches" },
   { href: "/trends", label: "Trends" },
   { href: "/#features", label: "Why SparkBrief" },
   { href: "/#discover", label: "Discover" },
