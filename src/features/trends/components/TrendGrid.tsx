@@ -1,24 +1,60 @@
-import { TrendCard } from "./TrendCard";
+import { TrendCard, TrendCardProps } from "./TrendCard";
 import type { TrendRecord } from "../types";
 
-type Props = {
+type TrendGridProps = {
   trends: TrendRecord[];
+  size?: TrendCardProps["size"];
 };
 
-export const TrendGrid = ({ trends }: Props) => {
+const coerceVariant = (category: string | undefined): TrendCardProps["variant"] => {
+  if (!category) return "general";
+  const normalized = category.toLowerCase();
+  if (["video", "image", "text"].includes(normalized)) {
+    return normalized as TrendCardProps["variant"];
+  }
+
+  if (normalized === "audio" || normalized === "live" || normalized === "ai-tool" || normalized === "ugc") {
+    return normalized as TrendCardProps["variant"];
+  }
+
+  return "general";
+};
+
+export const TrendGrid = ({ trends, size = "md" }: TrendGridProps) => {
   if (trends.length === 0) {
     return (
-      <p className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 text-sm text-slate-200">
-        No trend insights available for this day. Try selecting another date or check back later.
+      <p className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-sm leading-relaxed text-slate-200 shadow-inner shadow-slate-900/35">
+        No trend insights for this selection yet. Choose another date or relax your filters to keep exploring.
       </p>
     );
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
-      {trends.map((trend) => (
-        <TrendCard key={trend.id} trend={trend} />
-      ))}
+    <div className="trend-card-grid">
+      {trends.map((trend) => {
+        const variant = coerceVariant(trend.category);
+        const categories = [trend.category].filter(Boolean);
+        const platforms = [trend.platform].filter(Boolean);
+        const cardTags = Array.from(new Set([...(trend.tags ?? []), trend.industry].filter(Boolean)));
+
+        return (
+          <TrendCard
+            key={trend.id}
+            variant={variant}
+            title={trend.title}
+            description={trend.summary}
+            imageUrl={(trend as { imageUrl?: string }).imageUrl}
+            score={trend.score}
+            categories={categories}
+            platforms={platforms}
+            tags={cardTags}
+            contentType={trend.contentType}
+            publishedAt={trend.publishedAt}
+            href={trend.sourceUrl}
+            size={size}
+          />
+        );
+      })}
     </div>
   );
 };

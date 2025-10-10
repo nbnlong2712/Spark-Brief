@@ -28,44 +28,58 @@ export const TrendFilters = ({ trends, filters, onChange }: Props) => {
   }, [trends]);
 
   return (
-    <aside className="relative min-w-[240px] rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950/95 p-6 shadow-2xl shadow-black/40">
-      <div className="pointer-events-none absolute -top-24 right-0 h-40 w-40 rounded-full bg-purple-500/20 blur-2xl" />
-      <div className="pointer-events-none absolute bottom-[-60px] left-6 h-32 w-32 rounded-full bg-sky-500/20 blur-2xl" />
-      <div className="relative z-10 space-y-5 text-sm text-slate-200">
-        <h2 className="text-lg font-semibold text-white">Filters</h2>
-        <label className="flex flex-col gap-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
-            Category
-          </span>
-          <select
-            value={filters.category}
-            onChange={(event) => onChange({ ...filters, category: event.target.value })}
-            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 shadow-inner shadow-black/40 focus:border-fuchsia-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/40"
-          >
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {category === "all" ? "All categories" : category}
-              </option>
-            ))}
-          </select>
+    <aside className="trend-filter-shell">
+      <div className="trend-filter-glow" aria-hidden />
+      <div className="trend-filter-grid" aria-hidden />
+      <div className="relative z-10 space-y-6 text-sm text-slate-50">
+        <div className="space-y-2">
+          <h2 className="text-lg font-semibold tracking-wide">Filters</h2>
+          <p className="text-xs uppercase tracking-[0.3em] text-slate-300/80">
+            Drift through by focus or industry pulse
+          </p>
+        </div>
+
+        <label className="trend-filter-field">
+          <span className="trend-filter-label">Category</span>
+          <div className="trend-filter-select">
+            <select
+              value={filters.category}
+              onChange={(event) => onChange({ ...filters, category: event.target.value })}
+            >
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category === "all" ? "All categories" : category}
+                </option>
+              ))}
+            </select>
+            <span aria-hidden className="trend-filter-select-glow" />
+          </div>
         </label>
 
-        <label className="flex flex-col gap-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
-            Industry
-          </span>
-          <select
-            value={filters.industry}
-            onChange={(event) => onChange({ ...filters, industry: event.target.value })}
-            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 shadow-inner shadow-black/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/40"
-          >
-            {industries.map((industry) => (
-              <option key={industry} value={industry}>
-                {industry === "all" ? "All industries" : industry}
-              </option>
-            ))}
-          </select>
+        <label className="trend-filter-field">
+          <span className="trend-filter-label">Industry</span>
+          <div className="trend-filter-select">
+            <select
+              value={filters.industry}
+              onChange={(event) => onChange({ ...filters, industry: event.target.value })}
+            >
+              {industries.map((industry) => (
+                <option key={industry} value={industry}>
+                  {industry === "all" ? "All industries" : industry}
+                </option>
+              ))}
+            </select>
+            <span aria-hidden className="trend-filter-select-glow" />
+          </div>
         </label>
+
+        <button
+          type="button"
+          onClick={() => onChange({ category: "all", industry: "all" })}
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-slate-200 transition hover:border-white/20 hover:text-white"
+        >
+          Reset filters
+        </button>
       </div>
     </aside>
   );
