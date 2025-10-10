@@ -14,6 +14,7 @@ This document tracks all features currently running on mock users/data so we can
 | Creator brief discovery | `src/data/briefs/*` (video/image/text/audio seeds) | `/ (creator)/briefs` page via `fetchMockBriefs` | React Query is wired to mock data only; Supabase hooks still TODO. |
 | AI trend explorer | `src/data/trends/index.ts` (`MOCK_TREND_DAYS`, `MOCK_TRENDS_BY_DATE`) | `/trends` page → `getCachedTrends` fallback path | Service attempts Supabase first, then mock map when DB/env keys unavailable. |
 | Matchmaking service | `src/data/matching/mocks.ts` (`MOCK_CREATORS`, `MOCK_BRIEF_CANDIDATES`) | `/matches` page, refresh/feedback APIs on failure | `fetchMatchesForCreator` catches Supabase errors and returns mock creator/matches. |
+| Brief details page | `src/data/briefs/details.ts` (`MOCK_BRIEF_DETAILS`) | `/ (creator)/briefs/[id]` page via `fetchBriefDetails` fallback path | Save/apply API routes reply with mock success when Supabase credentials are missing. |
 | Supabase verification | `scripts/verify-supabase.mjs`, `/supabase-check` dev route | Manual executions while secrets missing | Requires real credentials; no mock, but callout kept here for awareness. |
 
 ---

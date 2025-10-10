@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BriefsExplorer } from "@/features/briefs/components/BriefsExplorer";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const featureHighlights = [
   {
@@ -147,22 +148,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      <footer className="bg-slate-950/80 py-10 text-sm text-slate-400">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} SparkBrief. Crafted for creators.</p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/(creator)/briefs" className="transition hover:text-white">
-              Creator briefs
-            </Link>
-            <Link href="#features" className="transition hover:text-white">
-              Features
-            </Link>
-            <Link href="#discover" className="transition hover:text-white">
-              Discover
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter className="mt-24" />
     </main>
   );
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import clsx from "clsx";
 import {
   DocumentTextIcon,
@@ -54,7 +55,10 @@ export const BriefCard = ({ brief }: BriefCardProps) => {
   const TypeIcon = theme.icon;
 
   return (
-    <article className="group relative overflow-hidden rounded-3xl card-glow px-6 py-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_40px_80px_-50px_rgba(56,189,248,0.8)]">
+    <Link
+      href={`/briefs/${brief.id}`}
+      className="group relative block overflow-hidden rounded-3xl card-glow px-6 py-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_40px_80px_-50px_rgba(56,189,248,0.8)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+    >
       <div
         aria-hidden
         className={clsx(
@@ -126,6 +130,6 @@ export const BriefCard = ({ brief }: BriefCardProps) => {
           </div>
         </dl>
       </div>
-    </article>
+    </Link>
   );
 };

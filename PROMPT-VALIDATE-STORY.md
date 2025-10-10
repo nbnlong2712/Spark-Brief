@@ -2,8 +2,8 @@
 - APPROVED_STORIES_DIR: @doc/stories
 - ARCHITECTURE_DOC:      @docs/architecture.md
 - SCHEMA_INDEX_DOC:      @docs/architecture/schema-index.md
-- MEMORY_FILE:           @docs/memory
-- STORY_FILE:            @doc/stories/1.03-matchmaking-service.md
+- MEMORY_FILE:           @docs/memory/memory-20251010-200002Z.md
+- STORY_FILE:            @doc/stories/1.04-brief-details-page.md
 - MIGRATION_DIR:         @supabase/migrations
 - FAKE_DATA_DIR:         @src/data
 

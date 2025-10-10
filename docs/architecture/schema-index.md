@@ -72,6 +72,7 @@
   - status (text, default 'open', check: 'open' | 'review' | 'approved' | 'paid' | 'expired')
   - created_by  references `profiles.id`
   - created_at (timestamptz, default now())
+  - license_terms (text) - plain-language usage/licensing expectations displayed on brief details
 - **Indexes:**
   - idx_briefs_org (org_id)
   - idx_briefs_status (status)
@@ -125,6 +126,23 @@
   - created_at (timestamptz, default now())
 - **Indexes:**
   - idx_match_feedback_creator (creator_id, created_at desc)
+- **Owner:** Squad Discovery
+
+---
+
+## Table: brief_examples
+- **Description:** Example references linked to briefs for inspiration
+- **Primary Key:** id (uuid)
+- **Columns:**
+  - id (uuid, default gen_random_uuid())
+  - brief_id  references `briefs.id` (on delete cascade)
+  - title (text, not null)
+  - description (text)
+  - example_url (text)
+  - example_type (text, check: 'link' | 'video' | 'image' | 'document')
+  - created_at (timestamptz, default now())
+- **Indexes:**
+  - idx_brief_examples_brief (brief_id)
 - **Owner:** Squad Discovery
 
 ---

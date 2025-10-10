@@ -36,3 +36,51 @@ export type BriefsResponse = {
   hasMore: boolean;
   nextPage: number | null;
 };
+
+export type BriefAcceptanceSection = {
+  title: string;
+  items: string[];
+};
+
+export type BriefExample = {
+  id: string;
+  title: string;
+  description: string;
+  url?: string;
+  type: "link" | "video" | "image" | "document" | "audio";
+};
+
+export type BriefBuyerInfo = {
+  id: string;
+  displayName: string;
+  trustScore: number;
+  rankLevel: number;
+  rating: number | null;
+  totalBriefs: number | null;
+};
+
+export type BriefDetail = {
+  id: string;
+  title: string;
+  objective: string;
+  platform: string;
+  assetTypes: string[];
+  acceptance: BriefAcceptanceSection[];
+  payoutVnd: number;
+  deadlineAt: string;
+  status: string;
+  licenseTerms: string;
+  buyer: BriefBuyerInfo;
+  tags: string[];
+  examples: BriefExample[];
+  saved: boolean;
+  applyStatus: "idle" | "claimed" | "submitted" | "approved" | "released";
+  paymentTimeline: string;
+  createdAt: string;
+};
+
+export type BriefDetailResult = {
+  brief: BriefDetail | null;
+  fromCache: boolean;
+  error?: string;
+};

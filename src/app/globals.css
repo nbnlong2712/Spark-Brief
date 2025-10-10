@@ -1093,3 +1093,20 @@ body {
     transform: translateX(0) skewX(-8deg) !important;
   }
 }
+
+.brief-details-container {
+  padding-bottom: 4rem;
+}
+
+.brief-details-footer-gap {
+  margin-top: 4rem;
+}
+
+
+.brief-details-padding {
+  padding-bottom: 4rem;
+}
+
+.brief-details-footer-gap {
+  margin-top: 3.5rem;
+}
