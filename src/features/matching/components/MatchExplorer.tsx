@@ -28,7 +28,7 @@ export const MatchExplorer = ({
   error,
 }: MatchExplorerProps) => {
   const [platformFilter, setPlatformFilter] = useState("all");
-  const [minConfidence, setMinConfidence] = useState(0.65);
+  const [minConfidence, setMinConfidence] = useState(0.45);
   const [dismissed, setDismissed] = useState<Set<string>>(new Set());
   const [banner, setBanner] = useState<string | null>(null);
   const [isTransitioning, startTransition] = useTransition();
